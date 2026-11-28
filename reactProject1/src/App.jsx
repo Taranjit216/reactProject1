@@ -1,4 +1,4 @@
-import sub from './components/Student';
+import Sub from './components/Student';
 import { Name, Section } from './components/Student.jsx';
 import './App.css'
 
@@ -7,7 +7,7 @@ function App() {
     <div>
       <Name/>
       <Section/>
-      <sub English="English" Math="Math" Science="Science"/>
+      <Sub English="English" Math="Math" Science="Science"/>
     </div>
   )
 }

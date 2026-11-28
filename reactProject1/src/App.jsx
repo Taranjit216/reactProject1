@@ -1,14 +1,31 @@
 import Sub from './components/Student';
-import { Name, Section } from './components/Student.jsx';
+import { Name, Section, Course } from './components/Student.jsx';
 import './App.css'
 
 function App() {
+
+  function Properties(props){
+    return <p> {props.dev} </p>;
+  }
+
   return (
+    <>
     <div>
+      <h1>Practice Quesiton 1</h1>
       <Name/>
       <Section/>
       <Sub English="English" Math="Math" Science="Science"/>
+      <Properties dev="Taran"/>
+      <br/>
     </div>
+    
+    <div>
+      <h1>Practice Quesiton 2</h1>
+      <Course name="Taran" age="25" course="React"/>
+      <Course name="Rahul" age="22" course="JavaScript"/>
+      <Course name="Aman" age="24" course="Python"/>
+    </div>  
+    </>
   )
 }
 

@@ -16,12 +16,36 @@ export default function Counter(){
         setCount(0);
     }
 
+    let increaseByTwo = () => {
+        setCount(count + 2);
+        
+    }
+
+    const increaseByThree = () => {
+        let previousCount = setCount(count + 1);
+        setCount(previousCount = PreviousCount + 1);
+        setCount(previousCount= () =>{
+            previousCount+=1;
+        })
+    }
+
+    //example of not what not to do
+    const increaseByFour = () => {
+        setCount(count + 1);
+        setCount(count + 1);
+        setCount(count + 1);
+        setCount(count + 1);
+    }
+
     return(
         <div>
             <h1>Lesson 4: useState - Counter App</h1>
             <h2>Count: {count}</h2>
             <button onClick={increment}>Increment</button>
             <button onClick={decrement}>Decrement</button>
+            <button onClick={increaseByTwo}>Increase by Two</button>
+            <button onClick={increaseByThree}>Increase by Three</button>
+            <button onClick={increaseByFour}>Increase by Four</button>
             <button onClick={reset}>Reset</button>
         </div>
     )

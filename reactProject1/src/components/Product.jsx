@@ -1,4 +1,4 @@
-export function Product ({quantity, pencils}){
-    return <p> {quantity} of {pencils}</p>
+export function Product ({name,price, category}){
+    return <p> {name} - ${price} - {category}</p>
 }
 

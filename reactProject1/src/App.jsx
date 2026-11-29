@@ -1,6 +1,6 @@
 import Sub from './components/Student';
 import { Name, Section, Course } from './components/Student.jsx';
-import Product from './components/Product.jsx';
+import {Product} from './components/Product.jsx';
 import './App.css'
 
 function App() {
@@ -26,7 +26,8 @@ function App() {
       <Course name="Aman" age="24" course="Python"/>
     </div>  
     <div>
-      <Product quantity={10} pencils="Pencils"/>
+      <br/>
+      <Product name= "Pencil" price={10} category="utensil"/>
     </div> 
     </>
   )

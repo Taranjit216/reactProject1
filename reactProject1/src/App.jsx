@@ -1,5 +1,6 @@
 import Sub from './components/Student';
 import { Name, Section, Course } from './components/Student.jsx';
+import Product from './components/Product.jsx';
 import './App.css'
 
 function App() {
@@ -17,14 +18,16 @@ function App() {
       <Sub English="English" Math="Math" Science="Science"/>
       <Properties dev="Taran"/>
       <br/>
-    </div>
-    
+    </div> 
     <div>
       <h1>Practice Quesiton 2</h1>
       <Course name="Taran" age="25" course="React"/>
       <Course name="Rahul" age="22" course="JavaScript"/>
       <Course name="Aman" age="24" course="Python"/>
     </div>  
+    <div>
+      <Product quantity={10} pencils="Pencils"/>
+    </div> 
     </>
   )
 }

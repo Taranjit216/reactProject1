@@ -27,6 +27,6 @@ export function StudentDetails(){
         <p> Course: {details.course} </p>
         <p> City: {details.city} </p>
         <button onClick={changeCourse}>Change Course</button>
-        <button onClick={ () => {updateDetails({ name: "Tara", age: 27, course: "Math", city: "Chandigarh" })} }>Reset Details</button>
+        <button onClick={ () => {updateDetails(previousDetails => ({ ...previousDetails, course: "React" }))} }>Reset Details</button>
      </div>)
 }

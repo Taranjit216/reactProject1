@@ -4,6 +4,7 @@ import {Product} from './components/Product.jsx';
 import CounterApp from './components/Counter';
 import Greet from './components/Greeting'
 import {StudentDetails} from './components/StudentDetails';
+import Fruits from './components/FruitList.jsx';
 import './App.css'
 
 function App() {
@@ -44,6 +45,10 @@ function App() {
     <div>
       <br/>
         <StudentDetails/>
+    </div>
+    <div>
+      <br/>
+        <Fruits/>
     </div>
     </>
   )

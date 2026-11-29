@@ -3,6 +3,7 @@ import { Name, Section, Course } from './components/Student.jsx';
 import {Product} from './components/Product.jsx';
 import CounterApp from './components/Counter';
 import Greet from './components/Greeting'
+import {StudentDetails} from './components/StudentDetails';
 import './App.css'
 
 function App() {
@@ -39,7 +40,11 @@ function App() {
       <br/>
       <h1>Lesson 4.2: useState</h1>
       <Greet/>
-    </div> 
+    </div>
+    <div>
+      <br/>
+        <StudentDetails/>
+    </div>
     </>
   )
 }

@@ -23,7 +23,7 @@ export default function Counter(){
 
     //react provides previousCount, which save the previous state temporarily
     const increaseByThree = () => {
-        setCount(count + 1);
+        setCount(previousCount => previousCount + 1);
         setCount(previousCount => previousCount + 1);
         setCount(previousCount =>{
             return previousCount+1;

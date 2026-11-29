@@ -24,12 +24,16 @@ const Fruits = () => {
 
    function addFruit(){
       if (newFruit.trim() !== ''){
-         storeFruits([...fruits, newFruit]);
+         storeFruits([...fruits, newFruit.trim()]);
          setNewFruit('');
       }
    }
    function clearAll(){
       storeFruits([]);
+   }
+
+   function removeFruit(fruitToRemove){
+      storeFruits(fruits.filter(fruit => fruit !== fruitToRemove));
    }
 
    return (
@@ -40,10 +44,13 @@ const Fruits = () => {
       
       <ul>
          {fruits.map( (fruit, index) =>
+         <>
             <li key={index}>{fruit}</li>
+            <button onClick= {() => removeFruit(fruit)} >delete</button>
+         </>
          )}
       </ul> 
-        
+
       <button onClick={clearAll}>Clear All</button>
       </>
    )

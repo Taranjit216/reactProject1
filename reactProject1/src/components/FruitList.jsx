@@ -20,13 +20,16 @@ const Fruits = () => {
    const [fruits,storeFruits] = useState(
       ['Apple', 'Banana', 'Mango', 'Orange']
    )
-   const [newFruit, setNewFruit] = useState()
+   const [newFruit, setNewFruit] = useState("")
 
    function addFruit(){
-      if (fruits.trim() !== ''){
+      if (newFruit.trim() !== ''){
          storeFruits([...fruits, newFruit]);
          setNewFruit('');
       }
+   }
+   function clearAll(){
+      storeFruits([]);
    }
 
    return (
@@ -34,11 +37,14 @@ const Fruits = () => {
       <h2>Practice: useState with array - Fruits</h2>
       <input type='text' value={newFruit} placeholder='Enter fruit' onChange = {(e)=>{ setNewFruit(e.target.value)}}/>
       <button onClick={addFruit}>Add Fruit</button>
+      
       <ul>
          {fruits.map( (fruit, index) =>
             <li key={index}>{fruit}</li>
          )}
-      </ul>   
+      </ul> 
+        
+      <button onClick={clearAll}>Clear All</button>
       </>
    )
 }

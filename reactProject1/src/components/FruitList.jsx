@@ -17,12 +17,13 @@ Requirements:
 import {useState} from 'react';
 const Fruits = () => {
 
-   const [fruits] = useState(
+   const [fruits,storeFruits] = useState(
       ['Apple', 'Banana', 'Mango', 'Orange']
    )
    return (
       <>
       <h2>Practice: useState with array - Fruits</h2>
+      <input type='text' value={fruits} onchange = {(e)=>{ storeFruits([ fruits... , e.target.value])}}
       <ul>
          {fruits.map( (fruit, index) =>
             <li key={index}>{fruit}</li>

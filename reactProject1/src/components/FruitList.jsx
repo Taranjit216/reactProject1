@@ -44,10 +44,11 @@ const Fruits = () => {
       
       <ul>
          {fruits.map( (fruit, index) =>
-         <>
-            <li key={index}>{fruit}</li>
-            <button onClick= {() => removeFruit(fruit)} >delete</button>
-         </>
+         
+            <li key={index}>{fruit}
+                <button onClick= {() => removeFruit(fruit)} >delete</button>
+            </li>
+           
          )}
       </ul> 
 

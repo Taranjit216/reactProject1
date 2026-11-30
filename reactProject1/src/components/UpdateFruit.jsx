@@ -42,11 +42,13 @@ export default function UpdateFruit(){
 
     const [fruits, setFruits] = useState(['Apple', 'Banana', 'Mango', 'Orange']);
 
+    const [editIndex, setEditIndex] = useState(null);
+    const [editFruit, setEditFruit] = useState("");
+
     function updateMango(){
         setFruits(
             fruits.map( fruit => fruit === 'Mango'? 'Grapes' : fruit)
         )
-
     }
 
     return (

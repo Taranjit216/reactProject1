@@ -61,7 +61,9 @@ export default function UpdateFruit(){
             <ul>
                 {fruits.map((fruit, index)=>(
                     <li key={index}>
-                        {fruit}
+                        {editIndex === index ? (
+                            <input type="text" value={editFruit} onChange={(e)=>setEditFruit(e.target.value)} />
+                        ):fruit}
                         <button onClick={()=>(startEditing(index, fruit))}>Update</button>
                     </li>     
                 ))}

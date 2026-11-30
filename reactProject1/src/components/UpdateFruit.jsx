@@ -60,21 +60,28 @@ export default function UpdateFruit(){
         )));
         
         setEditIndex(null);
-        setEditFruit("");
-        
+        setEditFruit("");        
     }
-
+    function cancelUpdate(){
+        setEditIndex(null);
+        setEditFruit("");
+    }
+    
     return (
         <div>
             <h2>lesson 5.5: update an existing array</h2>
             <ul>
                 {fruits.map((fruit, index)=>(
                     <li key={index}>
-                        {editIndex === index ? (
+                        {editIndex === index ? <>
                             <input type="text" value={editFruit} onChange={(e)=>setEditFruit(e.target.value)} />
-                        ):fruit}
-                        {editIndex === index ? <button onClick={saveEdit}>Save</button>:
-                        <button onClick={()=>(startEditing(index, fruit))}>Update</button>}
+                            <button onClick={saveEdit}>Save</button>
+                            <button onClick={cancelUpdate}>Cancel</button>
+                        </>:
+                        <>
+                        {fruit}
+                        <button onClick={()=>(startEditing(index, fruit))}>Update</button>
+                        </>}
                     </li>     
                 ))}
             </ul>

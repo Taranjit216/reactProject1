@@ -54,6 +54,15 @@ export default function UpdateFruit(){
         setEditIndex(index); // Index of Mango
         setEditFruit(fruit);
     }
+    function saveEdit(){
+        setFruits(fruits.map((fruit, index) => (
+            editIndex === index? editFruit : fruit
+        )));
+        
+        setEditIndex(null);
+        setEditFruit("");
+        
+    }
 
     return (
         <div>

@@ -50,6 +50,10 @@ export default function UpdateFruit(){
             fruits.map( fruit => fruit === 'Mango'? 'Grapes' : fruit)
         )
     }
+    function startEditing(index, fruit){
+        setEditIndex(index); // Index of Mango
+        setEditFruit(fruit);
+    }
 
     return (
         <div>
@@ -58,11 +62,11 @@ export default function UpdateFruit(){
                 {fruits.map((fruit, index)=>(
                     <li key={index}>
                         {fruit}
-                        
+                        <button onClick={startEditing(index, fruit)}>Update</button>
                     </li>     
                 ))}
             </ul>
-            <button onClick={updateMango}>Update Mango</button>
+           
         </div>
     )
 }

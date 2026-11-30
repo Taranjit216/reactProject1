@@ -6,6 +6,7 @@ import Greet from './components/Greeting'
 import {StudentDetails} from './components/StudentDetails';
 import Fruits from './components/FruitList.jsx';
 import UpdateFruit from './components/UpdateFruit.jsx';
+import StudentManagement from './components/StudentList.jsx';
 import './App.css'
 
 function App() {
@@ -51,8 +52,11 @@ function App() {
       <br/>
         <Fruits/>
       <br/>
-      <UpdateFruit/>
+        <UpdateFruit/>
+      <br/>
+        <StudentManagement/>
     </div>
+
     </>
   )
 }

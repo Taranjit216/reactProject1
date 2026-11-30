@@ -1,0 +1,67 @@
+/*
+Add editIndex state
+[ ] Add editFruit state
+[ ] Create startEditing() function
+[ ] Add Update button inside map()
+[ ] Display input using conditional rendering
+[ ] Create saveEdit() function
+[ ] Add Save button
+[ ] Add Cancel button
+*/
+/*
+Create a new file:
+
+src/components/UpdateFruit.jsx
+
+Your requirements:
+1. Import useState from React.
+2. Create an array state named fruits.
+3. Add Apple, Banana, Mango and Orange as initial values.
+4. Display all fruits using .map().
+5. Add a button called Update Mango.
+6. When clicked, change Mango to Grapes.
+7. Keep all other fruits unchanged.
+*/
+
+/* lesson 5.5: update an existing array
+Create a new file:
+
+src/components/UpdateFruit.jsx
+
+Your requirements:
+1. Import useState from React.
+2. Create an array state named fruits.
+3. Add Apple, Banana, Mango and Orange as initial values.
+4. Display all fruits using .map().
+5. Add a button called Update Mango.
+6. When clicked, change Mango to Grapes.
+7. Keep all other fruits unchanged. */
+import { useState } from 'react';
+
+export default function UpdateFruit(){
+
+    const [fruits, setFruits] = useState(['Apple', 'Banana', 'Mango', 'Orange']);
+
+    function updateMango(){
+        setFruits(
+            fruits.map( fruit => fruit === 'Mango'? 'Grapes' : fruit)
+        )
+
+    }
+
+    return (
+        <div>
+            <h2>lesson 5.5: update an existing array</h2>
+            <ul>
+                {fruits.map((fruit, index)=>{
+                    <li key={index}>
+                        {fruit}
+                        
+                    </li>     
+                })}
+            </ul>
+            <button onClick={updateMango}>Update Mango</button>
+        </div>
+    )
+}
+

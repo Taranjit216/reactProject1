@@ -15,12 +15,16 @@ Requirements:
 5. Give every rendered item a key.
 */
 import {useState} from 'react';
+
+
 const Fruits = () => {
 
    const [fruits,storeFruits] = useState(
       ['Apple', 'Banana', 'Mango', 'Orange']
    )
    const [newFruit, setNewFruit] = useState("")
+
+  
 
    function addFruit(){
       if (newFruit.trim() !== ''){
@@ -47,6 +51,7 @@ const Fruits = () => {
          
             <li key={index}>{fruit}
                 <button onClick= {() => removeFruit(fruit)} >delete</button>
+               
             </li>
            
          )}

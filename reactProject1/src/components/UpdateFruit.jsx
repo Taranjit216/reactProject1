@@ -55,8 +55,9 @@ export default function UpdateFruit(){
         setEditFruit(fruit);
     }
     function saveEdit(){
+        if(!editFruit.trim()){return ;}
         setFruits(fruits.map((fruit, index) => (
-            editIndex === index? editFruit : fruit
+            editIndex === index? editFruit.trim() : fruit
         )));
         
         setEditIndex(null);
@@ -66,7 +67,7 @@ export default function UpdateFruit(){
         setEditIndex(null);
         setEditFruit("");
     }
-    
+
     return (
         <div>
             <h2>lesson 5.5: update an existing array</h2>

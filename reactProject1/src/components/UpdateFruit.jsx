@@ -62,7 +62,7 @@ export default function UpdateFruit(){
                 {fruits.map((fruit, index)=>(
                     <li key={index}>
                         {fruit}
-                        <button onClick={startEditing(index, fruit)}>Update</button>
+                        <button onClick={()=>(startEditing(index, fruit))}>Update</button>
                     </li>     
                 ))}
             </ul>

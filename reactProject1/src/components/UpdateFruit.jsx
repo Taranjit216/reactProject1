@@ -73,7 +73,8 @@ export default function UpdateFruit(){
                         {editIndex === index ? (
                             <input type="text" value={editFruit} onChange={(e)=>setEditFruit(e.target.value)} />
                         ):fruit}
-                        <button onClick={()=>(startEditing(index, fruit))}>Update</button>
+                        {editIndex === index ? <button onClick={saveEdit}>Save</button>:
+                        <button onClick={()=>(startEditing(index, fruit))}>Update</button>}
                     </li>     
                 ))}
             </ul>

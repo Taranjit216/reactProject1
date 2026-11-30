@@ -11,11 +11,11 @@ export default function StudentList(){
         <h2>Student Management</h2>
         <ul>
             {students.map(
-                (student, index)=>(
-                <li key={index}>
-                    <h3>{student[index].name}</h3>
-                    <p>Age: {student[index].age}</p>
-                    <p>Course: {student[index].course}</p>
+                (student)=>(
+                <li key={student.id}>
+                    <h3>{student.name}</h3>
+                    <p>Age: {student.age}</p>
+                    <p>Course: {student.course}</p>
                 </li>)
             )}
         </ul>    

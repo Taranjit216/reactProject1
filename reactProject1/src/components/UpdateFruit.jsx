@@ -53,12 +53,12 @@ export default function UpdateFruit(){
         <div>
             <h2>lesson 5.5: update an existing array</h2>
             <ul>
-                {fruits.map((fruit, index)=>{
+                {fruits.map((fruit, index)=>(
                     <li key={index}>
                         {fruit}
                         
                     </li>     
-                })}
+                ))}
             </ul>
             <button onClick={updateMango}>Update Mango</button>
         </div>

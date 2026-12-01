@@ -25,10 +25,10 @@ export default function StudentList(){
                 </li>)
             )}
         </ul>
-            
-        <input type='text' placeholder='Enter Student Name' value='newName' onchange={(e)=>setNewName(e.target.value)}/>
-        <input type='text' placeholder='Enter Student Age' value='newAge' onchange={(e)=>setNewAge(e.target.value)}/>
-        <input type='text' placeholder='Enter Student Course' value='newCourse' onchange={(e)=>setNewCourse(e.target.value)}/>  
+
+        <input type='text' placeholder='Enter Student Name' value={newName} onChange={(e)=>setNewName(e.target.value)}/>
+        <input type='text' placeholder='Enter Student Age' value={newAge} onChange={(e)=>setNewAge(e.target.value)}/>
+        <input type='text' placeholder='Enter Student Course' value={newCourse} onChange={(e)=>setNewCourse(e.target.value)}/>  
 
     </>)
 }

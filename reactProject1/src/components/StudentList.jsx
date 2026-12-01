@@ -14,11 +14,16 @@ export default function StudentList(){
     const [newCourse, setNewCourse] = useState('');
 
     function saveStudent(){
+        if(!newName.trim() || !parseInt(newAge.trim()) || !newCourse.trim()){return ( ()=>{ 
+            setNewName('');
+            setNewAge('');
+            setNewCourse('')} )}
+
         const newStudent = {
             id: Date.now(),
-            name: newName,
-            age: newAge,
-            course: newCourse
+            name: newName.trim(),
+            age: parseInt(newAge.trim()),
+            course: newCourse.trim()
         };
         setStudents([...students, newStudent]);
         setNewName('');
@@ -43,5 +48,6 @@ export default function StudentList(){
         <input type='number' placeholder='Enter Student Age' value={newAge} onChange={(e)=>setNewAge(e.target.value)}/>
         <input type='text' placeholder='Enter Student Course' value={newCourse} onChange={(e)=>setNewCourse(e.target.value)}/>  
 
+            <button onClick={saveStudent}>Add Student</button>
     </>)
 }

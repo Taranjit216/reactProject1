@@ -14,14 +14,15 @@ export default function StudentList(){
     const [newCourse, setNewCourse] = useState('');
 
     function saveStudent(){
-        if(!newName.trim() || !newAge || !newCourse.trim()){return ;}
+        if(!newName.trim() || !newAge.trim() || !newCourse.trim() || !Number.isInteger(Number(newAge.trim())) ){return ;}
 
         const newStudent = {
             id: Date.now(),
             name: newName.trim(),
-            age: newAge,
+            age: Number(newAge),
             course: newCourse.trim()
         };
+        
         setStudents([...students, newStudent]);
         setNewName('');
         setNewAge('');

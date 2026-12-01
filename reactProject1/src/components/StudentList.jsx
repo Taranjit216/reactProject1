@@ -29,6 +29,9 @@ export default function StudentList(){
         setNewAge('');
         setNewCourse('');
     }
+    function deleteStudent(id){
+        setStudents(students.filter(student=>student.id !== id));
+    }
 
     return( <>
         <h2>Student Management</h2>
@@ -39,6 +42,9 @@ export default function StudentList(){
                     <h3>{student.name}</h3>
                     <p>Age: {student.age}</p>
                     <p>Course: {student.course}</p>
+
+                    <button onClick={()=>deleteStudent(student.id)}>Delete</button>
+
                 </li>)
             )}
         </ul>

@@ -13,6 +13,19 @@ export default function StudentList(){
     const [newAge, setNewAge] = useState('');
     const [newCourse, setNewCourse] = useState('');
 
+    function saveStudent(){
+        const newStudent = {
+            id: Date.now(),
+            name: newName,
+            age: newAge,
+            course: newCourse
+        };
+        setStudents([...students, newStudent]);
+        setNewName('');
+        setNewAge('');
+        setNewCourse('');
+    }
+
     return( <>
         <h2>Student Management</h2>
         <ul>

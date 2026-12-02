@@ -69,8 +69,8 @@ export default function StudentList(){
 
     const [sortby, setSortby] = useState('');
     const sortedStudents = [...filteredStudents].sort((a,b)=>{ 
-        if(sortby=='name') a.name.localeCompare(b.name);
-        if(sortby=='age') a.age - b.age;
+        if(sortby==='name') return a.name.localeCompare(b.name);
+        if(sortby==='age') return a.age - b.age;
         return 0;
     }
     );

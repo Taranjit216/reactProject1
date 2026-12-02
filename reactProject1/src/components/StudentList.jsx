@@ -67,6 +67,8 @@ export default function StudentList(){
     const [searchTerm, setSearchTerm] = useState('');
     const filteredStudents = students.filter((student) => student.name.toLowerCase().includes(searchTerm.toLowerCase()));
 
+    const sortedStudents = students.sort((a,b)=>a.name.localeCompare(b.name));
+
     return( <>
         <h2>Student Management</h2>
         <input type='text' placeholder='....search by Name' value={searchTerm} onChange={(e)=>setSearchTerm(e.target.value)}/>

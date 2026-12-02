@@ -34,63 +34,35 @@ export default function StudentList(){
     }
 
     const [newStudentID, setNewStudentID] = useState("");
+    const [editName, setEditedName] = useState('');
+    const [editAge, setEditedAge] = useState('');
+    const [editCourse, setEditedCourse] = useState('');
 
-    function updateStudent(oldID, oldName, oldAge, oldCourse){
+    function startEditing(student){
+        setNewStudentID(student.id);
+        setEditedName(student.name);
+        setEditedAge(student.age);
+        setEditedCourse(student.course);
+    }
+    function updateStudent(id){
+        const age = Number(editAge);
 
-        const id=oldID;
-        const name=oldName;
-        const age=oldAge;
-        const course=oldCourse;
+    if(!editName.trim() || !editAge.trim() || !editCourse.trim() || !Number.isInteger(Number(editAge.trim())) || Number(editAge.trim()) <= 0)
+            {return ;}
 
-          if(newName.trim()){
+    setStudents(students.map(student=>
+    {student.id === id? {...student, name: editName, age: age, course: editCourse}
+    : student}
+    )
+    )
 
-            setStudents(students.filter(student=>student.id !== id));
-
-            const newStudent = {
-            id: id,
-            name: newName.trim(),
-            age: age,
-            course: course
-            };
-            setStudents([...students, newStudent]);
-
-          }
-          if(newAge.trim() || Number.isInteger(Number(newAge.trim())) || !Number(newAge.trim()) <= 0){
-
-            setStudents(students.filter(student=>student.id !== id));
-
-            const newStudent = {
-            id: id,
-            name: name,
-            age: Number(newAge),
-            course: course
-            };
-            setStudents([...students, newStudent]);
-
-          }
-          if(newCourse.trim()){
-
-            setStudents(students.filter(student=>student.id !== id));
-
-            const newStudent = {
-            id: id,
-            name: name,
-            age: age,
-            course: newCourse.trim()
-            };
-            setStudents([...students, newStudent]);
-
-          }
-
-        setNewName('');
-        setNewAge('');
-        setNewCourse('');
+    Close();
     }
     function Close(){
         setNewStudentID('');
-        setNewName('');
-        setNewAge('');
-        setNewCourse('')
+        setEditedName('');
+        setEditedAge('');
+        setEditedCourse('')
     }
 
     return( <>
@@ -104,14 +76,14 @@ export default function StudentList(){
                     <p>Course: {student.course}</p>
 
                     <button onClick={()=>deleteStudent(student.id)}>Delete</button>
-                    <button onClick={()=>setNewStudentID(student.id)}>Update</button>
+                    <button onClick={()=>startEditing(student)}>Update</button>
                     {
                         newStudentID === student.id && (
                             <div>
-                                <input type='text' placeholder='Enter Student Name' value={newName} onChange={(e)=>setNewName(e.target.value)}/>
-                                <input type='number' placeholder='Enter Student Age' value={newAge} onChange={(e)=>setNewAge(e.target.value)}/>
-                                <input type='text' placeholder='Enter Student Course' value={newCourse} onChange={(e)=>setNewCourse(e.target.value)}/>  
-                                <button onClick={()=>updateStudent(student.id, student.name, student.age, student.course)}> Update </button>
+                                <input type='text' placeholder='Enter Student Name' value={editName} onChange={(e)=>setEditedName(e.target.value)}/>
+                                <input type='number' placeholder='Enter Student Age' value={editAge} onChange={(e)=>setEditedAge(e.target.value)}/>
+                                <input type='text' placeholder='Enter Student Course' value={editCourse} onChange={(e)=>setEditedCourse(e.target.value)}/>  
+                                <button onClick={()=>updateStudent(student.id)}> Save </button>
                                 <button onClick={Close}> Close </button>
                             </div>
                         )

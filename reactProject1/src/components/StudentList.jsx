@@ -51,11 +51,11 @@ export default function StudentList(){
             {return ;}
 
     setStudents(students.map(student=>
-    (student.id === id? {...student, name: editName, age: age, course: editCourse}
+    (student.id === id? {...student, name: editName.trim(), age: age, course: editCourse.trim()}
     : student)
     )
     )
-    console.log(students);
+    
     Close();
     }
     function Close(){

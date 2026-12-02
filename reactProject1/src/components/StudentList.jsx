@@ -67,14 +67,23 @@ export default function StudentList(){
     const [searchTerm, setSearchTerm] = useState('');
     const filteredStudents = students.filter((student) => student.name.toLowerCase().includes(searchTerm.toLowerCase()));
 
-    const sortedStudents = students.sort((a,b)=>a.name.localeCompare(b.name));
+    const [sortby, setSortby] = useState('');
+    const sortedStudents = [...filteredStudents].sort((a,b)=>{ 
+        if(sortby=='name') a.name.localeCompare(b.name);
+        if(sortby=='age') a.age - b.age;
+        return 0;
+    }
+    );
 
     return( <>
         <h2>Student Management</h2>
         <input type='text' placeholder='....search by Name' value={searchTerm} onChange={(e)=>setSearchTerm(e.target.value)}/>
+        <button onClick={()=>setSortby('none')}>original</button>
+        <button onClick={()=>setSortby('name')}>Sort by Name</button>
+        <button onClick={()=>setSortby('age')}>Sort by Age</button>
         {filteredStudents.length === 0 && (<p>No students found.</p>)}
         <ul>
-            {filteredStudents.map(
+            {sortedStudents.map(
                 (student)=>(
                 <li key={student.id}>
                     <h3>{student.name}</h3>

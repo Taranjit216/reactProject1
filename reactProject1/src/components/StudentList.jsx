@@ -65,14 +65,14 @@ export default function StudentList(){
         setEditedCourse('')
     }
     const [searchTerm, setSearchTerm] = useState('');
+    const filteredStudents = students.filter((student) => student.name.toLowerCase().includes(searchTerm.toLowerCase()));
 
     return( <>
         <h2>Student Management</h2>
         <input type='text' placeholder='....search by Name' value={searchTerm} onChange={(e)=>setSearchTerm(e.target.value)}/>
+        {filteredStudents.length === 0 && (<p>No students found.</p>)}
         <ul>
-            {students
-            .filter((student)=>(student.name.toLowerCase().includes(searchTerm.toLowerCase()))).length === 0 && (<p>No students found.</p>)
-            .map(
+            {filteredStudents.map(
                 (student)=>(
                 <li key={student.id}>
                     <h3>{student.name}</h3>

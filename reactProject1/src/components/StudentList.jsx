@@ -47,15 +47,15 @@ export default function StudentList(){
     function updateStudent(id){
         const age = Number(editAge);
 
-    if(!editName.trim() || !editAge.trim() || !editCourse.trim() || !Number.isInteger(Number(editAge.trim())) || Number(editAge.trim()) <= 0)
+    if(!editName.trim() || !editAge || !editCourse.trim() || !Number.isInteger(age) || age <= 0)
             {return ;}
 
     setStudents(students.map(student=>
-    {student.id === id? {...student, name: editName, age: age, course: editCourse}
-    : student}
+    (student.id === id? {...student, name: editName, age: age, course: editCourse}
+    : student)
     )
     )
-
+    console.log(students);
     Close();
     }
     function Close(){

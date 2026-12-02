@@ -64,11 +64,15 @@ export default function StudentList(){
         setEditedAge('');
         setEditedCourse('')
     }
+    const [searchTerm, setSearchTerm] = useState('');
 
     return( <>
         <h2>Student Management</h2>
+        <input type='text' placeholder='....search by Name' value={searchTerm} onChange={(e)=>setSearchTerm(e.target.value)}/>
         <ul>
-            {students.map(
+            {students
+            .filter((student)=>(student.name.toLowerCase().includes(searchTerm.toLowerCase())))
+            .map(
                 (student)=>(
                 <li key={student.id}>
                     <h3>{student.name}</h3>

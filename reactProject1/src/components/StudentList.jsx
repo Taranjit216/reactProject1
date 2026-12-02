@@ -41,7 +41,7 @@ export default function StudentList(){
     function startEditing(student){
         setNewStudentID(student.id);
         setEditedName(student.name);
-        setEditedAge(student.age);
+        setEditedAge(String(student.age));
         setEditedCourse(student.course);
     }
     function updateStudent(id){
@@ -71,7 +71,7 @@ export default function StudentList(){
         <input type='text' placeholder='....search by Name' value={searchTerm} onChange={(e)=>setSearchTerm(e.target.value)}/>
         <ul>
             {students
-            .filter((student)=>(student.name.toLowerCase().includes(searchTerm.toLowerCase())))
+            .filter((student)=>(student.name.toLowerCase().includes(searchTerm.toLowerCase()))).length === 0 && (<p>No students found.</p>)
             .map(
                 (student)=>(
                 <li key={student.id}>
